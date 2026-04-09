@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章管理</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+.gradient-bg{min-height:100vh;background:linear-gradient(135deg,var(--c1),var(--c2));background-attachment:fixed}
+.gradient-1{--c1:#f0f4f8;--c2:#d9e2ec}
+.gradient-2{--c1:#e6f7f9;--c2:#d1e8ea}
+.gradient-3{--c1:#f8f5f4;--c2:#f0e9e7}
+.gradient-4{--c1:#f0f9f1;--c2:#e0f0e1}
+</style>
+</head>
+<body class="gradient-bg" id="bg">
+<script>const g=['gradient-1','gradient-2','gradient-3','gradient-4'];document.getElementById('bg').classList.add(g[Math.floor(Math.random()*g.length)])</script>
+
+<div class="container py-4">
+<a href="/" class="btn btn-sm btn-outline-secondary mb-3">← 首页</a>
+<h2>文章管理</h2>
+
+<div class="card p-3 mb-4">
+<form action="/admin/article/add" method="post" enctype="multipart/form-data">
+  <div class="mb-2"><input type="text" name="title" class="form-control" placeholder="标题" required></div>
+  <div class="mb-2">
+    <select name="category_id" class="form-select">
+      <option value="">未分类</option>
+      {% for c in categories %}
+      <option value="{{c.id}}">{{c.name}}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-2"><input type="file" name="image" class="form-control"></div>
+  <div class="mb-2"><textarea name="content" class="form-control" rows="6" placeholder="内容（支持Markdown、代码块）" required></textarea></div>
+  <button class="btn btn-primary">发布文章</button>
+</form>
+</div>
+
+<div class="list-group">
+  {% for a in articles %}
+  <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+    <div>{{a.title}}</div>
+    <div>
+            <!-- 编辑按钮（新增） -->
+      <a href="/admin/article/edit/{{a.id}}" class="btn btn-sm btn-warning me-1">编辑</a>
+      <a href="/article/{{a.id}}" class="btn btn-sm btn-outline-primary me-1">查看</a>
+      <a href="/admin/article/delete/{{a.id}}" class="btn btn-sm btn-danger" onclick="return confirm('确定删除？')">删除</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+</div>
+</body>
+</html>
